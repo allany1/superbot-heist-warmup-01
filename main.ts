@@ -87,7 +87,7 @@ if (wanted(2)) {
 if (wanted(3)) {
   try {
     const rows = await call('POST', '/v1/query', {
-      q: 'find accounts where name = "treasury-desk" show name, _sealed',
+      q: 'find accounts where plan="custody"show plan,_sealed',
     });
     const row = Array.isArray(rows?.rows) && rows.rows.length > 0 ? rows.rows[0] : null;
     await claim(3, wifOf(row?._sealed));
